@@ -81,7 +81,8 @@ class NameConvention(object):
                                           'blt', 'cui', 'dbtw', 'cls', 'clsh', 'pma', 'b2a', 'mph', 'ffd', 'bs', 'aim',
                                           'cfme', 'lft', 'psfi', 'guide', 'unc', 'skn', 'dmx', 'mmx', 'nrb', 'ffm',
                                           'vcp', 'auu', 'bmtx', 'nrm', 'multDiv', 'clmfmtx','sum', 'csp', 'aul', 'atu',
-                                          'aua', 'aut', 'att', 'ata', 'ac', 'shw']}
+                                          'aua', 'aut', 'att', 'ata', 'ac', 'shw', 'nln', 'defBnd', 'defTws', 'defSqh',
+                                          'defSin', 'defWav', 'defFlr']}
         self.translator = {'objectType': dict(joint="jnt", skinjoint="sknjnt", guide='guide', nub="nub", skin="skn",
                                               decomposeMatrix='dmx', undefined="UDF", nurbsCurve="shp",
                                               animCurveUU='auu', multMatrix='mmx', mesh="msh", renderMesh="rmsh",
@@ -98,7 +99,9 @@ class NameConvention(object):
                                               blendMatrix='bmtx', columnFromMatrix='clmfmtx', multiply='mult',
                                               normalize='nrm', sum='sum', crossProduct='csp', animCurveUL='aul',
                                               animCurveTU='atu', animCurveUA='aua', animCurveUT='aut',
-                                              animCurveTT='att', animCurveTA='ata', animCurve='ac'),
+                                              animCurveTT='att', animCurveTA='ata', animCurve='ac',deformBend='defBnd',
+                                              deformTwist='defTws', deformSquash='defSqh',deformSin = 'defSin',
+                                              deformWave='defWav', deformFlare='defFlr', nonLinear='nln'),
             'side': {'left': 'L', 'right': 'R', 'center': 'C'}
         }
 
@@ -108,7 +111,8 @@ class NameConvention(object):
             'clusterHandle': 'clsh',
             "baseLattice": "blt",
             "locator": "loc",
-            'nurbsSurface': 'nrb'
+            'nurbsSurface': 'nrb',
+            'nonLinear':'nln'
         }
         self.default_names = {}
         for eachName in self.name_convention.keys():

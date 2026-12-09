@@ -1,1 +1,1 @@
-#this file its only to define the entire app as a module and allow bether imports structure
+# This file it's only to define the entire app as a module and allow better imports structure

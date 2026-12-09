@@ -22,6 +22,7 @@ class DeformerBase(creatorsBase.CreatorsBase):
         super(DeformerBase, self).__init__(*args, **kwargs)
         self.node = None
         self.weights_dict = {}
+        self._data_manager = None
 
     # ------------------------------------------------------------------ #
     # finding existing deformers
@@ -72,17 +73,19 @@ class DeformerBase(creatorsBase.CreatorsBase):
     # ------------------------------------------------------------------ #
     # save / load
     # ------------------------------------------------------------------ #
+    @property
     def data_manager(self):
-        data_manager = dataManager.DataManager()
-        data_manager.file_path = '{}{}'.format(data_manager.file_path, self.extra_path)
-        return data_manager
+        if not self._data_manager:
+            self._data_manager = dataManager.DataManager()
+            self._data_manager.file_path = f'{self._data_manager.file_path}{self.extra_path}'
+        return self._data_manager
 
     def save(self, *args, **kwargs):
         if len(args) >= 1:
             file_name = args[0]
         else:
             file_name = '{}'.format(self.node)
-        self.data_manager().save(file_name, self.get_weights_dictionary())
+        self.data_manager.save(file_name, self.get_weights_dictionary())
 
     def load(self, *args, **kwargs):
         """Reads the file and, if apply is True (default apply_on_load), applies it to the scene."""
@@ -91,9 +94,8 @@ class DeformerBase(creatorsBase.CreatorsBase):
             file_name = args[0]
         else:
             file_name = '{}'.format(self.node)
-        data_manager = self.data_manager()
-        print('path to search = {}'.format(data_manager.file_path))
-        self.weights_dict = data_manager.load(file_name)
+        print('path to search = {}'.format(self.data_manager.file_path))
+        self.weights_dict = self.data_manager.load(file_name)
         if self.weights_dict and apply_data:
             self.apply_weights_dictionary(self.weights_dict)
         return self.weights_dict
