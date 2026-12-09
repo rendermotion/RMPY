@@ -13,6 +13,7 @@ from RMPY.creators import follicle as follicleCreator
 from RMPY.creators import motionPath as motionPathCreator
 from RMPY.creators import loft as loftCreator
 from RMPY.creators import shrinkWrap as shrinkWrapCreator
+from RMPY.creators import nonLinear as nonLinearCreator
 
 constraint = constraintCreator.Constraint()
 controls = controlsCreator.Controls()
@@ -28,8 +29,10 @@ motion_path = motionPathCreator.MotionPath()
 follicle = follicleCreator.Follicle()
 lattice = latticeCreator.Lattice()
 shrink_wrap = shrinkWrapCreator.ShrinkWrap()
+non_linear = nonLinearCreator.NonLinear()
+
 creators_list = [follicle, constraint, cluster, curve, space_locator, skin_cluster,
-                 group, joint, connect, controls, motion_path, loft, lattice, shrink_wrap]
+                 group, joint, connect, controls, motion_path, loft, lattice, shrink_wrap, non_linear]
 
 
 

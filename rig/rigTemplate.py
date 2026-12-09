@@ -1,5 +1,7 @@
 from RMPY.rig import rigBase
 
+# A template class to create any kind of rig.
+# copy paste on a new file and replace Template for the name of the rig you want to create
 
 class RigTemplateModel(rigBase.BaseModel):
     def __init__(self):
