@@ -17,10 +17,11 @@ class RigSquashBendTwist(rigBase.RigBase):
     def __init__(self, *args, **kwargs):
         kwargs['model'] = kwargs.pop('model', RigSquashBendTwistModel())
         super(RigSquashBendTwist, self).__init__(*args, **kwargs)
-        self.distance_between
+
     def create_point_base(self, *args, **kwargs):
         super(RigSquashBendTwist, self).create_point_base(*args, **kwargs)
         self._model.geometry = kwargs.pop('geometry', [])
+        self.transform.point_distance()
         self._model.bend = self.create.nonLinearCreator.NonLinear(name_convention=self.name_convention)
         self.bend.geo_base(self.geometry, type='bend')
         self._model.twist = self.create.nonLinearCreator.NonLinear(name_convention=self.name_convention)
