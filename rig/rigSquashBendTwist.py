@@ -21,7 +21,7 @@ class RigSquashBendTwist(rigBase.RigBase):
     def create_point_base(self, *args, **kwargs):
         super(RigSquashBendTwist, self).create_point_base(*args, **kwargs)
         self._model.geometry = kwargs.pop('geometry', [])
-        self.transform.point_distance()
+        distance_scale = self.transform.point_distance(*args)
         self._model.bend = self.create.nonLinearCreator.NonLinear(name_convention=self.name_convention)
         self.bend.geo_base(self.geometry, type='bend')
         self._model.twist = self.create.nonLinearCreator.NonLinear(name_convention=self.name_convention)
@@ -30,20 +30,23 @@ class RigSquashBendTwist(rigBase.RigBase):
         self.squash.geo_base(self.geometry, type='squash')
         self.twist.node.lowBound.set(0)
         self.squash.node.lowBound.set(0)
-        self.squash.node.highBound.set(1.3)
+        self.squash.node.highBound.set(1.1)
         self.root = pm.group(empty=True)
         self.name_convention.rename_name_in_format(self.root, name='root')
-        pm.matchTransform(self.twist.handle, args[0])
-        pm.matchTransform(self.bend.handle, args[0])
-        pm.matchTransform(self.squash.handle, args[0])
-        reset_controls, control = self.create.controls.point_base(args[1], type='circular')
+        pm.matchTransform(self.twist.handle, args[0], position=True, rotation=True, scale=False)
+        pm.matchTransform(self.bend.handle, args[0], position=True, rotation=True, scale=False)
+        pm.matchTransform(self.squash.handle, args[0], position=True, rotation=True, scale=False)
+        for each in self.twist.handle, self.bend.handle, self.squash.handle:
+            each.scale.set(distance_scale, distance_scale, distance_scale)
+
+        reset_controls, control = self.create.controls.point_base(args[1], type='circular', size=distance_scale / 3)
         self.create.connect.times_factor(control.rotateX,  self.twist.node.endAngle, -1)
-        self.create.connect.with_limits(control.translateX, self.squash.node.factor, [[-0.6, -1],[0,0],[1, .7]])
+        self.create.connect.with_limits(control.translateX, self.squash.node.factor, [[-distance_scale/2, -1],[0,0],[distance_scale, .7]])
         self._model.distance_between = pm.createNode('distanceBetween')
         control.translateY >> self.distance_between.point2Y
         control.translateZ >> self.distance_between.point2Z
 
-        self.create.connect.times_factor(self.distance_between.distance, self.bend.node.curvature, 2)
+        self.create.connect.times_factor(self.distance_between.distance, self.bend.node.curvature, distance_scale/45)
         pm.aimConstraint(reset_controls, self.bend.handle,aimVector=[0,1,0], upVector=[1,0,0],
                          worldUpType='object', worldUpObject=control )
         pm.parent([self.squash.handle, self.bend.handle, self.twist.handle], self.root)
